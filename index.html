@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090812">
+  <title>SHOP ACC - Cửa hàng tài khoản game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SHOP<span class="accent">ACC</span><small>GAME MARKET</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <nav id="nav">
+      <a href="#home">Trang chủ</a><a href="#games">Danh mục</a><a href="#accounts">Acc game</a>
+      <a href="#guide">Hướng dẫn</a>
+    </nav>
+    <div class="top-actions"><button class="btn outline" id="loginBtn">Đăng nhập</button><button class="btn primary" id="walletBtn">Ví của tôi</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> THẾ GIỚI TÀI KHOẢN GAME</div>
+        <h1>SĂN ACC XỊN.<br><span class="gradient">CHƠI CHẤT RIÊNG.</span></h1>
+        <p>Khám phá tài khoản game, xem thông tin rõ ràng và theo dõi đơn hàng tại một nơi.</p>
+        <a class="btn primary large" href="#accounts">Khám phá cửa hàng <span>→</span></a>
+        <div class="hero-stats"><div><b>24/7</b><small>Truy cập cửa hàng</small></div><div><b>Nhiều game</b><small>Danh mục đa dạng</small></div><div><b>An tâm</b><small>Thông tin minh bạch</small></div></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="game-emblem">✦<small>LEVEL UP</small></div><div class="float-tag tag-a">⚡ ACC NỔI BẬT</div><div class="float-tag tag-b">✧ SHOP ACC</div></div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading"><div><div class="eyebrow">CHỌN THẾ GIỚI CỦA BẠN</div><h2>Danh mục <span class="accent">game</span></h2></div><span class="muted">Chọn game để lọc tài khoản</span></div>
+      <div class="game-grid">
+        <button class="game-tile active" data-game="all"><span>🎮</span><b>Tất cả</b></button>
+        <button class="game-tile" data-game="Free Fire"><span>🔥</span><b>Free Fire</b></button>
+        <button class="game-tile" data-game="Liên Quân"><span>⚔️</span><b>Liên Quân</b></button>
+        <button class="game-tile" data-game="Roblox"><span>🧱</span><b>Roblox</b></button>
+        <button class="game-tile" data-game="PUBG Mobile"><span>🎯</span><b>PUBG Mobile</b></button>
+      </div>
+    </section>
+
+    <section class="section" id="accounts">
+      <div class="section-heading"><div><div class="eyebrow">LỰA CHỌN DÀNH CHO BẠN</div><h2>Acc game <span class="accent">nổi bật</span></h2></div><span class="muted" id="resultCount">Đang hiển thị 6 tài khoản mẫu</span></div>
+      <div class="filters"><input id="searchInput" placeholder="Tìm theo tên hoặc mã acc..." aria-label="Tìm tài khoản"><select id="sortSelect"><option value="default">Sắp xếp mặc định</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option></select></div>
+      <div class="account-grid" id="accountGrid"></div>
+      <p class="demo-note">Đây là dữ liệu minh họa. Shop chưa nhận thanh toán và chưa giao tài khoản thật.</p>
+    </section>
+
+    <section class="section feature-strip" id="guide">
+      <div><span>01</span><h3>Chọn tài khoản</h3><p>Xem mô tả, mã acc và giá trước khi quyết định.</p></div>
+      <div><span>02</span><h3>Nạp / thanh toán</h3><p>Chỉ thanh toán qua kênh chính thức được shop xác minh.</p></div>
+      <div><span>03</span><h3>Theo dõi đơn hàng</h3><p>Lưu lại mã đơn và kiểm tra trạng thái giao dịch.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SHOP<span class="accent">ACC</span><small>GAME MARKET</small></span></a><p>© 2026 SHOP ACC · Giao diện cửa hàng mẫu</p><p class="muted">Chính sách · Hỗ trợ · Điều khoản</p></footer>
+
+  <dialog id="accountDialog" class="modal"><button class="close" data-close>×</button><div id="accountDetail"></div></dialog>
+  <dialog id="loginDialog" class="modal"><button class="close" data-close>×</button><div class="eyebrow">KHU VỰC THÀNH VIÊN</div><h2>Đăng nhập</h2><p class="muted">Bản giao diện thử nghiệm chưa kết nối máy chủ tài khoản.</p><label>Email hoặc tên đăng nhập<input placeholder="Nhập email / tên đăng nhập"></label><label>Mật khẩu<input type="password" placeholder="Nhập mật khẩu"></label><button class="btn primary full" id="demoLogin">Đóng bản xem trước</button></dialog>
+  <dialog id="walletDialog" class="modal"><button class="close" data-close>×</button><div class="eyebrow">SỐ DƯ THÀNH VIÊN</div><h2>Ví của tôi</h2><div class="balance">0đ <small>Số dư minh họa</small></div><p class="muted">Tính năng nạp tiền đang ở chế độ xem trước. Chưa nhập mã thẻ hoặc chuyển tiền vào tài khoản cá nhân nào.</p><div class="payment-options"><button disabled>Thẻ cào — sắp ra mắt</button><button disabled>Chuyển khoản — sắp ra mắt</button></div></dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
