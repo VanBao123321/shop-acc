@@ -27,3 +27,140 @@ document.getElementById("demoLogin").onclick=()=>document.getElementById("loginD
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
 document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
 function showToast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
+
+/* SHOP ACC - GIO HANG */
+(() => {
+  const KEY = "shop_acc_cart_v1";
+
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (!Array.isArray(cart)) cart = [];
+  } catch {
+    cart = [];
+  }
+
+  const save = () => {
+    localStorage.setItem(KEY, JSON.stringify(cart));
+    renderCart();
+  };
+
+  const money = n =>
+    new Intl.NumberFormat("vi-VN").format(n) + "đ";
+
+  // Nút giỏ hàng
+  const button = document.createElement("button");
+  button.id = "shopCartButton";
+  button.innerHTML = "🛒 Giỏ hàng (0)";
+  button.style.cssText = `
+    position:fixed;right:18px;bottom:25px;z-index:99999;
+    background:linear-gradient(120deg,#8845ed,#ce43d0);
+    color:white;border:0;border-radius:30px;
+    padding:15px 22px;font-size:15px;font-weight:bold;
+    box-shadow:0 5px 20px #0008;
+  `;
+  document.body.appendChild(button);
+
+  // Khung giỏ hàng
+  const panel = document.createElement("div");
+  panel.id = "shopCartPanel";
+  panel.style.cssText = `
+    display:none;position:fixed;z-index:100000;
+    inset:10% 5%;background:#171222;color:white;
+    border:1px solid #7650a5;border-radius:18px;
+    padding:20px;overflow:auto;font-family:Arial;
+    box-shadow:0 10px 40px #000b;
+  `;
+  document.body.appendChild(panel);
+
+  function renderCart() {
+    button.innerHTML = `🛒 Giỏ hàng (${cart.length})`;
+
+    panel.innerHTML = `
+      <h2>🛒 Giỏ hàng của bạn</h2>
+      <button id="closeShopCart"
+        style="float:right;padding:9px">Đóng ✕</button>
+      <hr>
+      ${cart.length ? cart.map((item, i) => `
+        <div style="padding:12px;border-bottom:1px solid #55436b">
+          <b>${item.name}</b>
+          <p>${item.id}</p>
+          <b style="color:#ce91ff">${money(item.price)}</b>
+          <button data-remove="${i}"
+            style="float:right;padding:7px">Xóa</button>
+        </div>
+      `).join("") : "<p>Giỏ hàng đang trống.</p>"}
+      <h3>Tổng tiền: ${money(
+        cart.reduce((sum, item) => sum + item.price, 0)
+      )}</h3>
+      <p style="color:#bbb;font-size:13px">
+        Đây là giỏ hàng thử nghiệm. Chưa thực hiện thanh toán.
+      </p>
+    `;
+
+    panel.querySelector("#closeShopCart").onclick =
+      () => panel.style.display = "none";
+
+    panel.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.onclick = () => {
+        cart.splice(Number(btn.dataset.remove), 1);
+        save();
+      };
+    });
+  }
+
+  button.onclick = () => {
+    renderCart();
+    panel.style.display = "block";
+  };
+
+  // Thêm sản phẩm từ trang chi tiết
+  document.addEventListener("click", event => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+
+    if (!/Mua thử|Mua ngay/i.test(btn.innerText)) return;
+
+    const area = btn.closest(
+      '[role="dialog"],dialog,.modal,.account-modal'
+    ) || btn.parentElement.parentElement;
+
+    const content = area.innerText || "";
+    const id = content.match(/\b(?:FF|LQ|RB|PB)\d{3}\b/i);
+    const price = content.match(
+      /([\d.,]+)\s*(?:đ|₫)/i
+    );
+
+    if (!id || !price) {
+      alert("Không đọc được mã acc hoặc giá. Vui lòng kiểm tra lại.");
+      return;
+    }
+
+    const name =
+      area.querySelector("h1,h2,h3")?.innerText ||
+      "Tài khoản game " + id[0];
+
+    const amount = Number(
+      price[1].replace(/[.,]/g, "")
+    );
+
+    if (cart.some(item => item.id === id[0])) {
+      alert("Acc này đã có trong giỏ hàng!");
+      return;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    cart.push({
+      id: id[0],
+      name,
+      price: amount
+    });
+
+    save();
+    alert("Đã thêm " + id[0] + " vào giỏ hàng!");
+  }, true);
+
+  renderCart();
+})();
